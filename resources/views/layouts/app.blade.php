@@ -19,7 +19,7 @@
         $isAdminRoute = request()->routeIs('admin.*');
     @endphp
 
-    <header class="app-header">
+    <header class="app-header {{ $isAdminRoute ? 'is-admin-header' : '' }}">
         <div class="header-container">
             <div class="header-main-row">
                 <div class="brand-wrapper">
@@ -49,8 +49,8 @@
                 </div>
 
                 @auth
-                    @if (!request()->routeIs('petugas.*', 'wali.*'))
-                        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+                    @if ($isAdminRoute)
+                        <button type="button" class="mobile-menu-toggle" id="mobile-sidebar-toggle" aria-label="Buka Menu Sidebar" aria-controls="admin-sidebar" aria-expanded="false">
                             <svg class="menu-icon-svg icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="3" y1="6" x2="21" y2="6"/>
                                 <line x1="3" y1="12" x2="21" y2="12"/>
@@ -60,6 +60,7 @@
                                 <line x1="18" y1="6" x2="6" y2="18"/>
                                 <line x1="6" y1="6" x2="18" y2="18"/>
                             </svg>
+                            <span class="mobile-menu-label">Menu</span>
                         </button>
                     @endif
                 @endauth
@@ -80,46 +81,103 @@
                         <span class="live-divider">&bull;</span>
                         <span class="live-time" id="live-header-time">{{ now()->format('H:i:s') }} WIB</span>
                     </div>
-
-                    @auth
-                        @if (!request()->routeIs('petugas.*', 'wali.*'))
-                            <a href="{{ route('admin.dashboard') }}" class="header-action-btn {{ request()->routeIs('admin.*') ? 'header-btn-gold' : 'header-btn-ghost' }}" title="Masuk ke Panel Pengendali Administrator">
-                                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="3" width="7" height="7"/>
-                                    <rect x="14" y="3" width="7" height="7"/>
-                                    <rect x="14" y="14" width="7" height="7"/>
-                                    <rect x="3" y="14" width="7" height="7"/>
-                                </svg>
-                                <span>Panel Admin</span>
-                            </a>
-
-                            <div class="mobile-only-admin-nav">
-                                <div class="mobile-menu-heading">Menu Administrator</div>
-                                <a href="{{ route('admin.dashboard') }}" class="mobile-menu-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-                                    <span>Rekapitulasi Laporan</span>
-                                </a>
-                                <a href="{{ route('admin.siswa.index') }}" class="mobile-menu-item {{ request()->routeIs('admin.siswa.*') ? 'active' : '' }}">
-                                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                    <span>Kelola Siswa</span>
-                                </a>
-                                <a href="{{ route('admin.petugas.index') }}" class="mobile-menu-item {{ request()->routeIs('admin.petugas.*') ? 'active' : '' }}">
-                                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11l-3 3-2-2"/></svg>
-                                    <span>Kelola Petugas</span>
-                                </a>
-                                <a href="{{ route('admin.setting.index') }}" class="mobile-menu-item {{ request()->routeIs('admin.setting.*') ? 'active' : '' }}">
-                                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                                    <span>Pengaturan &amp; Akun</span>
-                                </a>
-                            </div>
-                        @endif
-                    @endauth
                 </div>
             </nav>
         </div>
     </header>
 
-    <main class="main-content" id="main-content">
+    @if ($isAdminRoute && auth()->check())
+        <div class="sidebar-backdrop no-print" id="sidebar-backdrop" aria-hidden="true"></div>
+        <div class="admin-shell">
+            <aside class="admin-sidebar no-print" id="admin-sidebar" aria-label="Sidebar Navigasi Administrator">
+                <div class="sidebar-header">
+                    <div class="sidebar-role-info">
+                        <span class="sidebar-eyebrow">Panel Administrator</span>
+                        <strong class="sidebar-user-name" title="{{ auth()->user()->email }}">{{ auth()->user()->name ?? 'Administrator' }}</strong>
+                        <span class="sidebar-user-email">{{ auth()->user()->email }}</span>
+                    </div>
+                    <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Tutup Menu Sidebar">
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="sidebar-body">
+                    <div class="sidebar-section-label">Menu Utama</div>
+                    <nav class="sidebar-nav" aria-label="Menu Administrator">
+                        <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 20V10"/>
+                                <path d="M12 20V4"/>
+                                <path d="M6 20v-6"/>
+                            </svg>
+                            <span>Rekapitulasi Laporan</span>
+                        </a>
+                        <a href="{{ route('admin.siswa.index') }}" class="sidebar-link {{ request()->routeIs('admin.siswa.*') ? 'active' : '' }}">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                            <span>Kelola Siswa</span>
+                        </a>
+                        <a href="{{ route('admin.petugas.index') }}" class="sidebar-link {{ request()->routeIs('admin.petugas.*') ? 'active' : '' }}">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 11l-3 3-2-2"/>
+                            </svg>
+                            <span>Kelola Petugas</span>
+                        </a>
+                        <a href="{{ route('admin.setting.index') }}" class="sidebar-link {{ request()->routeIs('admin.setting.*') ? 'active' : '' }}">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                            <span>Pengaturan &amp; Akun</span>
+                        </a>
+                    </nav>
+
+                    <div class="sidebar-section-label" style="margin-top: 20px;">Akses Cepat</div>
+                    <nav class="sidebar-nav" aria-label="Tautan Portal Lain">
+                        <a href="{{ route('petugas.index') }}" class="sidebar-link">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                            </svg>
+                            <span>Halaman Setoran</span>
+                        </a>
+                        <a href="{{ route('wali.index') }}" class="sidebar-link">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <span>Portal Wali Santri</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-footer">
+                    <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                        @csrf
+                        <button type="submit" class="sidebar-logout-btn">
+                            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                            <span>Keluar dari Admin</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+    @endif
+
+    <main class="main-content {{ ($isAdminRoute && auth()->check()) ? 'admin-main-content' : '' }}" id="main-content">
         @if (session('success'))
             <div class="alert-box alert-success" role="alert">
                 <div style="display: flex; align-items: center; gap: 10px;">
@@ -153,6 +211,9 @@
 
         @yield('content')
     </main>
+    @if ($isAdminRoute && auth()->check())
+        </div>
+    @endif
 
     <!-- Modal Konfirmasi Umum (Accessible & Escape-closable) -->
     <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
@@ -214,37 +275,50 @@
             });
         }
 
-        // Mobile Hamburger Menu for Header
-        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-        const headerNavMenu = document.getElementById('header-nav-menu');
+        // Mobile Sidebar Drawer Controls
+        const mobileSidebarToggle = document.getElementById('mobile-sidebar-toggle');
+        const adminSidebar = document.getElementById('admin-sidebar');
+        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+        const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
 
-        if (mobileMenuToggle && headerNavMenu) {
-            mobileMenuToggle.addEventListener('click', function(e) {
+        function setSidebarState(isOpen) {
+            if (!adminSidebar) return;
+            adminSidebar.classList.toggle('is-open', isOpen);
+            if (sidebarBackdrop) sidebarBackdrop.classList.toggle('is-open', isOpen);
+            if (mobileSidebarToggle) {
+                mobileSidebarToggle.classList.toggle('is-active', isOpen);
+                mobileSidebarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            }
+            document.body.classList.toggle('sidebar-drawer-open', isOpen);
+        }
+
+        if (mobileSidebarToggle && adminSidebar) {
+            mobileSidebarToggle.addEventListener('click', function(e) {
                 e.stopPropagation();
-                const isOpen = headerNavMenu.classList.toggle('is-open');
-                mobileMenuToggle.classList.toggle('is-active', isOpen);
-                mobileMenuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            });
-
-            document.addEventListener('click', function(e) {
-                if (!headerNavMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
-                    if (headerNavMenu.classList.contains('is-open')) {
-                        headerNavMenu.classList.remove('is-open');
-                        mobileMenuToggle.classList.remove('is-active');
-                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
-                    }
-                }
+                const willOpen = !adminSidebar.classList.contains('is-open');
+                setSidebarState(willOpen);
             });
         }
 
-        // Escape Key Global Listener for Modal & Menu Dismissal (AntiSlop R-32)
+        if (sidebarCloseBtn) {
+            sidebarCloseBtn.addEventListener('click', function() {
+                setSidebarState(false);
+                if (mobileSidebarToggle) mobileSidebarToggle.focus();
+            });
+        }
+
+        if (sidebarBackdrop) {
+            sidebarBackdrop.addEventListener('click', function() {
+                setSidebarState(false);
+            });
+        }
+
+        // Escape Key Global Listener for Modal & Sidebar Dismissal (AntiSlop R-32)
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
-                if (mobileMenuToggle && headerNavMenu && headerNavMenu.classList.contains('is-open')) {
-                    headerNavMenu.classList.remove('is-open');
-                    mobileMenuToggle.classList.remove('is-active');
-                    mobileMenuToggle.setAttribute('aria-expanded', 'false');
-                    mobileMenuToggle.focus();
+                if (adminSidebar && adminSidebar.classList.contains('is-open')) {
+                    setSidebarState(false);
+                    if (mobileSidebarToggle) mobileSidebarToggle.focus();
                 }
                 const confirmModal = document.getElementById('confirm-modal');
                 if (confirmModal && confirmModal.classList.contains('active')) {

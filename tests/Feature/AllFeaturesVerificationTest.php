@@ -71,6 +71,7 @@ class AllFeaturesVerificationTest extends TestCase
         $authResponse = $this->actingAs($admin)->get(route('petugas.index'));
         $authResponse->assertStatus(200);
         $authResponse->assertDontSee('Panel Admin');
+        $authResponse->assertDontSee('id="admin-sidebar"', false);
     }
 
     /** 2. API Siswa Berdasarkan Kelas */
@@ -197,8 +198,23 @@ class AllFeaturesVerificationTest extends TestCase
         $response->assertSee('Muhammad Rayhan');
         $response->assertSee('Al-Baqarah');
 
-        // Memastikan di header halaman admin TIDAK ada tombol Halaman Pendamping dan Keluar
+        // Memastikan navigasi admin menggunakan sidebar dan tidak memakai tab menu di dalam konten
+        $response->assertSee('id="admin-sidebar"', false);
+        $response->assertSee('Rekapitulasi Laporan');
+        $response->assertSee('Kelola Siswa');
+        $response->assertSee('Kelola Petugas');
+        $response->assertSee('Pengaturan &amp; Akun', false);
+        $response->assertSee('Keluar dari Admin');
+        $response->assertDontSee('class="nav-tabs"', false);
         $response->assertDontSee('<span class="hamburger-label">Menu</span>', false);
+
+        // Pastikan halaman siswa, petugas, dan pengaturan juga memakai sidebar
+        foreach ([route('admin.siswa.index'), route('admin.petugas.index'), route('admin.setting.index')] as $adminUrl) {
+            $adminPage = $this->actingAs($this->admin)->get($adminUrl);
+            $adminPage->assertStatus(200);
+            $adminPage->assertSee('id="admin-sidebar"', false);
+            $adminPage->assertDontSee('class="nav-tabs"', false);
+        }
 
         // 5b. Ekspor CSV
         $export = $this->actingAs($this->admin)->get(route('admin.laporan.export'));
