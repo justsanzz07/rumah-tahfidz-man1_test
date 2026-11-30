@@ -1104,15 +1104,18 @@ footer.app-footer {
     min-width: 260px;
 }
 
+.admin-welcome-banner .admin-welcome-eyebrow,
 .admin-welcome-eyebrow {
     font-size: 11.5px;
     font-weight: 700;
-    color: var(--gold-border);
+    color: #fce8a9;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin-bottom: 6px;
 }
 
+.ui-card .admin-welcome-heading,
+.admin-welcome-banner .admin-welcome-heading,
 .admin-welcome-heading {
     font-family: 'Fraunces', Georgia, serif;
     font-size: 24px;
@@ -1121,10 +1124,11 @@ footer.app-footer {
     line-height: 1.25;
 }
 
+.admin-welcome-banner .admin-welcome-desc,
 .admin-welcome-desc {
     margin: 0;
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.85);
+    color: #e2f2ec;
     max-width: 600px;
 }
 
