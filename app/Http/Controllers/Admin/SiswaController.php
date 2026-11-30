@@ -24,6 +24,7 @@ class SiswaController extends Controller
         $filterKelas = trim((string) $request->input('kelas', ''));
         $filterJurusan = trim((string) $request->input('jurusan', ''));
         $search = trim((string) $request->input('q', ''));
+        $perPage = $this->resolvePerPage($request);
 
         $query = Siswa::query()->orderBy('kelas')->orderBy('nama');
 
@@ -43,7 +44,7 @@ class SiswaController extends Controller
             $query->where('nama', 'like', "%{$search}%");
         }
 
-        $siswaList = $query->paginate(30)->withQueryString();
+        $siswaList = $query->paginate($perPage)->withQueryString();
 
         $tahunOptions = Siswa::query()
             ->distinct()
@@ -71,6 +72,8 @@ class SiswaController extends Controller
             'filterKelas' => $filterKelas,
             'filterJurusan' => $filterJurusan,
             'search' => $search,
+            'perPage' => $perPage,
+            'perPageOptions' => [10, 25, 50, 100],
             'defaultTahun' => $tahunOptions->first() ?? '2026/2027',
         ]);
     }

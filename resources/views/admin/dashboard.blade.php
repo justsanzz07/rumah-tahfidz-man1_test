@@ -134,6 +134,14 @@
             @endforeach
         </select>
 
+        <select name="per_page" class="form-select" onchange="this.form.submit()" aria-label="Batas jumlah baris per halaman">
+            @foreach ($perPageOptions as $opt)
+                <option value="{{ $opt }}" {{ $perPage === $opt ? 'selected' : '' }}>
+                    Tampilkan {{ $opt }} baris
+                </option>
+            @endforeach
+        </select>
+
         <div style="position: relative; flex: 2; min-width: 200px;">
             <svg class="svg-icon" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/>
@@ -255,8 +263,15 @@
         </table>
     </div>
 
-    <div style="margin-top: 22px;">
-        {{ $laporanList->links() }}
-    </div>
+    @if ($laporanList->total() > 0)
+        <div class="pagination-wrapper" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+            <div style="font-size: 13px; color: var(--ink-muted);">
+                Menampilkan <strong>{{ $laporanList->firstItem() }}</strong>&ndash;<strong>{{ $laporanList->lastItem() }}</strong> dari <strong>{{ $laporanList->total() }}</strong> laporan
+            </div>
+            <div>
+                {{ $laporanList->links() }}
+            </div>
+        </div>
+    @endif
 </div>
 @endsection

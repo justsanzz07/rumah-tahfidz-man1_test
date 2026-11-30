@@ -23,6 +23,7 @@ class DashboardController extends Controller
         $filterKelas = trim((string) $request->input('kelas', ''));
         $filterKategori = trim((string) $request->input('kategori', ''));
         $search = trim((string) $request->input('q', ''));
+        $perPage = $this->resolvePerPage($request);
 
         $query = LaporanSetoran::query()->latest('waktu_setoran');
 
@@ -47,7 +48,7 @@ class DashboardController extends Controller
             });
         }
 
-        $laporanList = $query->paginate(25)->withQueryString();
+        $laporanList = $query->paginate($perPage)->withQueryString();
 
         // Hitung statistik berdasarkan filter aktif
         $statsQuery = clone $query;
@@ -95,6 +96,8 @@ class DashboardController extends Controller
             'filterKelas' => $filterKelas,
             'filterKategori' => $filterKategori,
             'search' => $search,
+            'perPage' => $perPage,
+            'perPageOptions' => [10, 25, 50, 100],
         ]);
     }
 

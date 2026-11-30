@@ -374,4 +374,56 @@ class AllFeaturesVerificationTest extends TestCase
         $this->assertEquals('1. Al-Fatihah', $surahList[0]);
         $this->assertEquals('114. An-Nas', $surahList[113]);
     }
+
+    /** 10. Validasi Limit & Paginasi Daftar Siswa dan Rekapitulasi */
+    public function test_daftar_siswa_dan_rekap_memiliki_limit_paginasi(): void
+    {
+        for ($i = 1; $i <= 15; $i++) {
+            $siswa = Siswa::create([
+                'nama' => "Santri Uji {$i}",
+                'kelas' => 'X-1',
+                'jurusan' => 'MIPA',
+                'tahun_ajaran' => '2026/2027',
+            ]);
+
+            LaporanSetoran::create([
+                'waktu_setoran' => now()->subMinutes($i),
+                'petugas_id' => $this->petugas->id,
+                'nama_petugas' => $this->petugas->nama,
+                'siswa_id' => $siswa->id,
+                'nama_siswa' => $siswa->nama,
+                'kelas' => $siswa->kelas,
+                'tahun_ajaran' => $siswa->tahun_ajaran,
+                'kategori' => 'Ziyadah',
+                'surah' => '1. Al-Fatihah',
+                'ayat' => '1-7',
+                'nilai' => '90',
+            ]);
+        }
+
+        // Default limit adalah 10 baris di rekapitulasi, kelola siswa, dan halaman setoran
+        $dashDefault = $this->actingAs($this->admin)->get(route('admin.dashboard'));
+        $dashDefault->assertStatus(200);
+        $this->assertSame(10, $dashDefault->viewData('laporanList')->perPage());
+        $this->assertCount(10, $dashDefault->viewData('laporanList')->items());
+
+        $siswaDefault = $this->actingAs($this->admin)->get(route('admin.siswa.index'));
+        $siswaDefault->assertStatus(200);
+        $this->assertSame(10, $siswaDefault->viewData('siswaList')->perPage());
+        $this->assertCount(10, $siswaDefault->viewData('siswaList')->items());
+
+        $setoranDefault = $this->get(route('petugas.index'));
+        $setoranDefault->assertStatus(200);
+        $this->assertSame(10, $setoranDefault->viewData('riwayatList')->perPage());
+        $this->assertCount(10, $setoranDefault->viewData('riwayatList')->items());
+
+        // Per-page 25 diizinkan, sedangkan nilai tak valid kembali ke 10
+        $siswa25 = $this->actingAs($this->admin)->get(route('admin.siswa.index', ['per_page' => 25]));
+        $siswa25->assertStatus(200);
+        $this->assertSame(25, $siswa25->viewData('siswaList')->perPage());
+
+        $siswaInvalid = $this->actingAs($this->admin)->get(route('admin.siswa.index', ['per_page' => 999]));
+        $siswaInvalid->assertStatus(200);
+        $this->assertSame(10, $siswaInvalid->viewData('siswaList')->perPage());
+    }
 }

@@ -293,6 +293,17 @@
                 </div>
             @endforelse
         </div>
+
+        @if ($riwayatList->total() > 0)
+            <div class="pagination-wrapper" style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="font-size: 12.5px; color: var(--ink-muted);">
+                    Menampilkan <strong>{{ $riwayatList->firstItem() }}</strong>&ndash;<strong>{{ $riwayatList->lastItem() }}</strong> dari <strong>{{ $riwayatList->total() }}</strong> setoran
+                </div>
+                <div>
+                    {{ $riwayatList->links() }}
+                </div>
+            </div>
+        @endif
 </div>
 
 <!-- Modal Mushaf Digital & Penjelajah Surah (API Al-Qur'an) -->

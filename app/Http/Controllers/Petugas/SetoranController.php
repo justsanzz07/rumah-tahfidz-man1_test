@@ -52,7 +52,7 @@ class SetoranController extends Controller
             });
         }
 
-        $riwayatList = $riwayatQuery->limit(50)->get();
+        $riwayatList = $riwayatQuery->paginate($this->resolvePerPage($request))->withQueryString();
         $totalLaporan = LaporanSetoran::count();
 
         return view('petugas.index', [
