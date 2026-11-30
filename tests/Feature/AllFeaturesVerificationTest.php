@@ -62,8 +62,15 @@ class AllFeaturesVerificationTest extends TestCase
         $response->assertSee('Buka Mushaf');
 
         // Memastikan tombol Panel Admin dan Keluar TIDAK ada di header halaman petugas
+        $response->assertDontSee('Panel Admin');
         $response->assertDontSee('Masuk ke Panel Administrator');
         $response->assertDontSee('Keluar dari sesi administrator');
+
+        // Pastikan saat login sebagai admin pun, tombol Panel Admin tetap tidak muncul di halaman setoran
+        $admin = User::first();
+        $authResponse = $this->actingAs($admin)->get(route('petugas.index'));
+        $authResponse->assertStatus(200);
+        $authResponse->assertDontSee('Panel Admin');
     }
 
     /** 2. API Siswa Berdasarkan Kelas */
