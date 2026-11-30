@@ -52,6 +52,13 @@ class WaliSantriTest extends TestCase
         $response->assertSee('Pantau Perkembangan Hafalan Ananda');
         $response->assertSee('Cari Nama Santri / Ananda');
         $response->assertSee('Panduan Pengecekan Hafalan Ananda');
+        $response->assertDontSee('Masuk Panel Admin');
+        $response->assertDontSee('Panel Admin');
+
+        $admin = User::factory()->create(['role' => 'admin']);
+        $authResponse = $this->actingAs($admin)->get(route('wali.index'));
+        $authResponse->assertStatus(200);
+        $authResponse->assertDontSee('Panel Admin');
     }
 
     public function test_default_home_route_serves_pantau_hafalan(): void

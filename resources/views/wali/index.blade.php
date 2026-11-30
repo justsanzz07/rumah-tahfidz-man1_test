@@ -576,7 +576,7 @@
 
 @endif
 
-<!-- Footer Portal Wali Santri & Tautan Akses Admin -->
+<!-- Footer Portal Wali Santri -->
 <footer class="wali-footer no-print">
     <div class="wali-footer-text">
         &copy; {{ date('Y') }} Rumah Tahfidz MAN 1 Probolinggo &middot; Kementerian Agama Republik Indonesia
@@ -585,14 +585,6 @@
         <a href="{{ route('wali.index') }}">Pantau Hafalan</a>
         <span class="footer-sep">&bull;</span>
         <a href="{{ route('petugas.index') }}">Halaman Setoran</a>
-        <span class="footer-sep">&bull;</span>
-        <a href="{{ route('admin.login') }}" class="footer-admin-link">
-            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-            <span>Masuk Panel Admin</span>
-        </a>
     </div>
 </footer>
 

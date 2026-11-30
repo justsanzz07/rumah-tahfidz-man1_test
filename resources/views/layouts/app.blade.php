@@ -49,7 +49,7 @@
                 </div>
 
                 @auth
-                    @if (!request()->routeIs('petugas.*'))
+                    @if (!request()->routeIs('petugas.*', 'wali.*'))
                         <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
                             <svg class="menu-icon-svg icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="3" y1="6" x2="21" y2="6"/>
@@ -82,7 +82,7 @@
                     </div>
 
                     @auth
-                        @if (!request()->routeIs('petugas.*'))
+                        @if (!request()->routeIs('petugas.*', 'wali.*'))
                             <a href="{{ route('admin.dashboard') }}" class="header-action-btn {{ request()->routeIs('admin.*') ? 'header-btn-gold' : 'header-btn-ghost' }}" title="Masuk ke Panel Pengendali Administrator">
                                 <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="3" width="7" height="7"/>
