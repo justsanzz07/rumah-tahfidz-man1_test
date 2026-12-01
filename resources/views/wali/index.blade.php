@@ -17,7 +17,8 @@
     <div class="wali-banner-left">
         <div class="wali-badge">
             <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
             </svg>
             <span>Portal Wali Santri &middot; Akses Bebas Tanpa Login</span>
         </div>
@@ -36,17 +37,19 @@
             @endif
         </p>
     </div>
-    <div class="pendamping-datetime-box" title="Waktu Akses Sistem">
-        <div class="datetime-card-header">
-            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span>Waktu Akses</span>
+    <div class="wali-time-card" title="Waktu Akses Sistem">
+        <div class="wali-time-meta">
+            <div class="wali-time-eyebrow">
+                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>Waktu Akses</span>
+            </div>
+            <div class="wali-time-day">{{ now()->locale('id')->isoFormat('dddd') }}</div>
+            <div class="wali-time-date">{{ now()->locale('id')->isoFormat('D MMMM Y') }}</div>
         </div>
-        <div class="datetime-card-day">{{ now()->locale('id')->isoFormat('dddd') }}</div>
-        <div class="datetime-card-date">{{ now()->locale('id')->isoFormat('D MMMM Y') }}</div>
-        <div class="datetime-card-time">{{ now()->format('H:i') }} <small>WIB</small></div>
+        <div class="wali-time-clock">{{ now()->format('H:i') }} <small>WIB</small></div>
     </div>
 </div>
 
